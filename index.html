@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>" />
+  <title>Datenschutzerklärung – Encrypted Files &amp; Text</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #070a10; color: #e2e8f0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .25rem; color: #f1f5f9; }
+    h2 { font-size: 1.15rem; margin: 2.2rem 0 .5rem; color: #10b981; }
+    p, li { color: #cbd5e1; }
+    ul { padding-left: 1.2rem; }
+    a { color: #22d3ee; }
+    .meta { color: #94a3b8; font-size: .9rem; margin-bottom: 1.5rem; }
+    .box { border: 1px solid #1f293d; background: #0c111c; border-radius: .75rem; padding: 1rem 1.1rem; margin: 1.2rem 0; }
+    .box p { margin: 0; }
+    .lang { float: right; font-size: .9rem; }
+    hr { border: 0; border-top: 1px solid #1f293d; margin: 3rem 0 0; }
+    @media (prefers-color-scheme: light) {
+      :root { color-scheme: light; }
+      body { background: #f1f5f9; color: #1e293b; }
+      h1 { color: #0f172a; }
+      h2 { color: #047857; }
+      p, li { color: #334155; }
+      a { color: #0e7490; }
+      .meta { color: #5c6a80; }
+      .box { border-color: #cbd5e1; background: #ffffff; }
+      hr { border-top-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="lang" href="#english">English ↓</a>
+  <h1>Datenschutzerklärung</h1>
+  <p class="meta">Encrypted Files &amp; Text · Stand: 1. Dezember 2026 · Version 0.4.3</p>
+
+  <div class="box">
+    <p><strong>Kurz gesagt:</strong> Encrypted Files &amp; Text erhebt, speichert und übermittelt <strong>keine personenbezogenen Daten</strong>.
+    Alles passiert auf deinem Gerät. Die App hat keinen Server, kein Konto, keine Werbung, keine Analyse und keine Internet-Berechtigung. Der optionale Kauf von „Premium“ in der Android-App aus dem Google Play Store wickelt Google ab (Abschnitt 5).</p>
+  </div>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>Stefan Studenski<br />
+  Kontakt: <a href="mailto:stefan-studenski@online.de">stefan-studenski@online.de</a></p>
+
+  <h2>2. Was die App mit deinen Daten macht</h2>
+  <ul>
+    <li><strong>Texte, Dateien, Passwörter und Schlüsseldateien</strong> werden ausschließlich im Arbeitsspeicher deines Geräts verarbeitet, um sie zu ver- oder entschlüsseln. Sie werden <strong>nicht gesendet</strong> und nicht dauerhaft gespeichert.</li>
+    <li><strong>Gespeichert wird nur deine Auswahl</strong> der Verfahren, der Sprache und der Darstellung sowie die Einstellungen von App-Sperre und Bildschirmschutz (z. B. „Dateien“, „AES-256-GCM“, „Argon2id“, „Deutsch“, „Hell“) lokal auf deinem Gerät. Ob eine Nachricht eine Täuschung enthält, wird nie gespeichert. Sie enthält keine Inhalte und keine Zugangsdaten und lässt sich durch Löschen der App-Daten entfernen.</li>
+    <li><strong>Einmalschlüssel</strong> (One-Time-Pads) liegen nur im App-eigenen Speicher deines Geräts (im Browser: im Speicher des Browsers). Sie werden nie gesendet, sind von der Android-Sicherung ausgenommen und werden nur exportiert, wenn du das auslöst.</li>
+    <li><strong>Ergebnisse</strong> (verschlüsselter Text oder <code>.enc</code>-Dateien) werden nur gespeichert oder weitergegeben, wenn du das aktiv auslöst („Speichern“, „Teilen“, „Kopieren“, „Per E-Mail“).</li>
+    <li>Es gibt <strong>keine Wiederherstellung</strong>: Wir können weder dein Passwort noch deine Daten zurückholen, da wir sie nie erhalten.</li>
+  </ul>
+
+  <h2>3. Berechtigungen (Android)</h2>
+  <ul>
+    <li><strong>Kein Internetzugriff:</strong> Die App enthält die Berechtigung <code>INTERNET</code> nicht.</li>
+    <li><strong>Speicher</strong> (nur Android 10 und älter): damit die App Ergebnisse im Ordner „Dokumente/Encrypted Files and Text“ ablegen kann. Ab Android 11 wird keine Berechtigung benötigt.</li>
+    <li><strong>Dateiauswahl, Ordnerauswahl und „Öffnen mit“:</strong> Dateien und Ordner, die du auswählst oder mit der App öffnest, liest die App nur für den von dir gewünschten Vorgang. Für einen Ordner gibt die System-Ordnerauswahl nur Zugriff auf genau diesen Ordner und nur, solange die App läuft.</li>
+    <li><strong>Biometrie</strong> (<code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code>, seit 0.3.0): nur für die wählbare App-Sperre, die anfangs aus ist. Android fragt Fingerabdruck, Gesicht oder Displaysperre selbst ab und meldet der App nur „entsperrt“ oder „nicht entsperrt“ – biometrische Daten erhält die App nie. Die Berechtigung wird bei der Installation erteilt und erlaubt nichts anderes.</li>
+    <li><strong>Google Play Billing</strong> (<code>com.android.vending.BILLING</code>, seit 0.4.0): nur in der Version aus dem Google Play Store, für den einmaligen Kauf „Premium“. Die Berechtigung erlaubt der App, den Kauf-Dialog der Play-Store-App auf dem Gerät aufzurufen und zu erfahren, ob „Premium“ gekauft wurde. Dazu fragt die App die Play-Store-App auf deinem Gerät an (Paketsichtbarkeit für den Play-Abrechnungsdienst, <code>queries</code>). Die Berechtigungen <code>INTERNET</code> und <code>ACCESS_NETWORK_STATE</code>, die die Abrechnungsbibliothek mitbringt, sind aus der App entfernt.</li>
+  </ul>
+
+  <h2>4. Teilen und Zwischenablage</h2>
+  <p>Wenn du „Teilen“ oder „Per E-Mail“ wählst, übergibt die App den Inhalt an die von dir gewählte andere App (z. B. Messenger oder E-Mail-Programm). Ab dann gelten deren Datenschutzbestimmungen. Beim Kopieren liegt der Inhalt in der Zwischenablage deines Geräts, die andere Apps unter Umständen lesen können.</p>
+
+  <h2>5. Keine Dritten – außer Google Play für den Kauf</h2>
+  <p>Die App enthält <strong>keine</strong> Werbe-, Analyse-, Absturzmelde- oder sonstigen Fremd-Dienste und lädt keine Schriften, Skripte oder Bilder aus dem Internet nach. <strong>Einzige Ausnahme</strong> ist die <strong>Google Play Billing Library</strong> für den einmaligen In-App-Kauf „Premium“ (Produkt <code>premium_unlock</code>):</p>
+  <ul>
+    <li>Den <strong>Kauf wickelt Google ab</strong> (Zahlung, Konto, Beleg). Dafür gelten die <a href="https://policies.google.com/privacy">Datenschutzbestimmungen von Google</a> und die Bedingungen von Google Play; wir erhalten keine Zahlungsdaten, keinen Namen und keine E-Mail-Adresse.</li>
+    <li>Die App erfährt von Google Play nur den <strong>Kaufstatus</strong> („gekauft“, „ausstehend“, „nicht gekauft“) und den Preis des Produkts. Wir speichern <strong>keine personenbezogenen Daten</strong>; auf dem Gerät merkt sich die App lediglich, <em>dass</em> Premium freigeschaltet ist (damit es auch ohne Verbindung gilt) – ohne Kauf-Token, Bestellnummer oder Konto. Die App sendet keine Kaufdaten an uns oder andere.</li>
+    <li>Die App selbst baut keine Netzwerkverbindung auf und hat keine Internet-Berechtigung; die Kommunikation mit Google läuft über die Play-Store-App deines Geräts.</li>
+    <li>In der Webversion, in der APK von GitHub und bei F-Droid gibt es diesen Kauf nicht.</li>
+  </ul>
+
+  <h2>6. Diese Seite und die Webversion</h2>
+  <p>Diese Datenschutzseite liegt bei GitHub Pages (GitHub Inc., USA); beim Aufruf gilt für Verbindungsdaten das unten Genannte. Die Webversion läuft vollständig in deinem Browser; Eingaben verlassen deinen Browser nicht. Die Seite wird über <strong>GitHub Pages</strong> ausgeliefert (GitHub Inc., USA). Beim Aufruf kann GitHub technisch bedingt Verbindungsdaten wie deine IP-Adresse verarbeiten – darauf haben wir keinen Einfluss, siehe die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>. Damit die Webversion auch ohne Internet funktioniert, legt dein Browser die <strong>Dateien der App</strong> (nie Eingaben oder Ergebnisse) in seinem Zwischenspeicher ab (Service Worker); er fragt GitHub gelegentlich nach einer neuen Version. Die Android-App macht das nicht.</p>
+
+  <h2>7. Deine Rechte</h2>
+  <p>Da wir keine personenbezogenen Daten über dich verarbeiten, gibt es nichts, was wir auskunftsfähig speichern, berichtigen oder löschen könnten. Dir stehen bei Fragen die üblichen Rechte nach der DSGVO zu; wende dich dazu an den Kontakt in Abschnitt 1. Zuständig ist die Datenschutzaufsichtsbehörde deines Bundeslandes.</p>
+
+  <h2>8. Änderungen</h2>
+  <p>Ändert sich die App so, dass Daten verarbeitet würden, wird diese Erklärung vorher angepasst. Das Datum oben nennt den aktuellen Stand.</p>
+
+  <hr />
+
+  <section id="english">
+    <a class="lang" href="#">Deutsch ↑</a>
+    <h1 style="margin-top:2rem">Privacy Policy</h1>
+    <p class="meta">Encrypted Files &amp; Text · As of 1 December 2026 · Version 0.4.3</p>
+
+    <div class="box">
+      <p><strong>In short:</strong> Encrypted Files &amp; Text does <strong>not collect, store or transmit any personal data</strong>. Everything happens on your device. The app has no server, no account, no ads, no analytics and no internet permission. The optional purchase of "Premium" in the Android app from the Google Play Store is handled by Google (section 5).</p>
+    </div>
+
+    <h2>1. Controller</h2>
+    <p>Stefan Studenski · Contact: <a href="mailto:stefan-studenski@online.de">stefan-studenski@online.de</a></p>
+
+    <h2>2. What the app does with your data</h2>
+    <ul>
+      <li><strong>Texts, files, passwords and key files</strong> are processed only in your device's memory to encrypt or decrypt them. They are <strong>not sent anywhere</strong> and not stored permanently.</li>
+      <li><strong>Only your choices</strong> of methods, language and appearance plus the app lock and screen protection settings (e.g. "Files", "AES-256-GCM", "Argon2id", "English", "Light") are stored locally on your device. Whether a message contains a decoy is never stored. It contains no content and no credentials, and is removed by clearing the app data.</li>
+      <li><strong>One-time pads</strong> are stored only in the app's own storage on your device (in the browser: in the browser's storage). They are never sent, are excluded from Android backups and are exported only when you trigger it.</li>
+      <li><strong>Results</strong> (encrypted text or <code>.enc</code> files) are saved or shared only when you trigger it ("Save", "Share", "Copy", "By email").</li>
+      <li>There is <strong>no recovery</strong>: we cannot restore your password or data because we never receive them.</li>
+    </ul>
+
+    <h2>3. Permissions (Android)</h2>
+    <ul>
+      <li><strong>No internet access:</strong> the app does not include the <code>INTERNET</code> permission.</li>
+      <li><strong>Storage</strong> (Android 10 and older only): to save results in "Documents/Encrypted Files and Text". No permission is needed on Android 11 and newer.</li>
+      <li><strong>File selection, folder selection and "Open with":</strong> files and folders you choose or open with the app are read only for the operation you requested. For a folder, the system folder picker grants access to exactly that folder and only while the app is running.</li>
+      <li><strong>Biometrics</strong> (<code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code>, since 0.3.0): only for the optional app lock, which starts switched off. Android itself checks fingerprint, face or screen lock and only tells the app "unlocked" or "not unlocked" – the app never receives biometric data. The permission is granted at installation and allows nothing else.</li>
+      <li><strong>Google Play Billing</strong> (<code>com.android.vending.BILLING</code>, since 0.4.0): only in the version from the Google Play Store, for the one-time purchase "Premium". The permission lets the app call the purchase dialog of the Play Store app on the device and learn whether "Premium" has been bought. For this the app queries the Play Store app on your device (package visibility for the Play billing service, <code>queries</code>). The <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions that the billing library brings along are removed from the app.</li>
+    </ul>
+
+    <h2>4. Sharing and clipboard</h2>
+    <p>If you choose "Share" or "By email", the app hands the content to the app you choose; its own privacy policy applies from then on. Copied content sits in your device's clipboard, which other apps may be able to read.</p>
+
+    <h2>5. No third parties – except Google Play for the purchase</h2>
+    <p>The app contains <strong>no</strong> advertising, analytics, crash reporting or other third-party services and loads no fonts, scripts or images from the internet. The <strong>only exception</strong> is the <strong>Google Play Billing Library</strong> for the one-time in-app purchase "Premium" (product <code>premium_unlock</code>):</p>
+    <ul>
+      <li><strong>Google handles the purchase</strong> (payment, account, receipt). <a href="https://policies.google.com/privacy">Google's privacy policy</a> and the Google Play terms apply; we receive no payment data, no name and no email address.</li>
+      <li>From Google Play the app learns only the <strong>purchase status</strong> ("purchased", "pending", "not purchased") and the product's price. We store <strong>no personal data</strong>; on the device the app merely remembers <em>that</em> Premium is unlocked (so it also works offline) – without purchase token, order number or account. The app sends no purchase data to us or anyone else.</li>
+      <li>The app itself opens no network connection and has no internet permission; communication with Google goes through the Play Store app on your device.</li>
+      <li>In the web version, in the APK from GitHub and on F-Droid there is no such purchase.</li>
+    </ul>
+
+    <h2>6. This page and the web version</h2>
+    <p>This privacy page is hosted on GitHub Pages (GitHub Inc., USA); the note on connection data below applies when you open it. The web version runs entirely in your browser; your input never leaves it. The page is served via <strong>GitHub Pages</strong> (GitHub Inc., USA), which may process connection data such as your IP address; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. So that the web version also works offline, your browser keeps the <strong>app's own files</strong> (never your input or results) in its cache (service worker) and occasionally asks GitHub for a new version. The Android app does not do this.</p>
+  </section>
+</main>
+</body>
+</html>
