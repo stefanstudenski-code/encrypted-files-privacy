@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester gesucht – Encrypted Files &amp; Text</title>
+<meta name="description" content="Teste die Android-App Encrypted Files &amp; Text vor dem Start im Google Play Store.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B2531">
+<style>
+  /* ==== Hier deine Adresse eintragen (wird per JS zusammengesetzt, damit Spam-Bots sie schwerer finden) ==== */
+  /* siehe CONFIG im <script> unten */
+
+  /* Farbschema der App (Encrypt File Pro) */
+  :root {
+    --bg: #141923;            /* Seitenhintergrund */
+    --bg-2: #1B2531;          /* Header & Nav Dark */
+    --surface: #293042;       /* App Surface Slate */
+    --card: #1e2433;          /* Karten */
+    --shield: #222B3A;        /* Shield Outer Circle */
+    --track: #1F2E45;         /* Progress Track Dark */
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #FFFFFF;
+    --text-2: #DBDBDB;        /* Soft UI Gray */
+    --muted: #9aa5b8;
+    --accent: #2E6397;        /* Accent Security Blue */
+    --accent-light: #356999;  /* Ring Edge Highlight */
+    --frame: #3066A2;         /* Presentation Frame Blue */
+    --accent-ink: #8bc2f7;    /* heller Blauton für Text auf dunklem Grund */
+    --accent-2: #8bc2f7;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-2); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero {
+    position: relative; overflow: hidden;
+    padding: 72px 0 64px;
+    background:
+      radial-gradient(800px 420px at 85% -10%, rgba(48, 102, 162, 0.35), transparent 60%),
+      radial-gradient(600px 300px at -10% 110%, rgba(46, 99, 151, 0.22), transparent 60%),
+      var(--bg-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 13px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+    color: var(--accent-ink); border: 1px solid var(--accent);
+    background: rgba(46, 99, 151, 0.25);
+    padding: 8px 12px; border-radius: 999px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ink); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(139,194,247,.6)} 70%{box-shadow:0 0 0 10px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: 20px 0 16px; letter-spacing: -.02em; }
+  h1 .grad { background: linear-gradient(90deg, #FFFFFF, var(--accent-ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 20px; border-radius: 12px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text); background: var(--card); cursor: pointer; font-size: 1rem;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent-light); box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+  .btn.primary { background: var(--accent); border-color: var(--accent-light); color: #FFFFFF; }
+  .btn.primary:hover { background: var(--accent-light); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* Terminal-Karte */
+  .term {
+    margin-top: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    font: 14px/1.7 var(--mono); color: var(--text-2); box-shadow: 0 20px 45px rgba(0,0,0,.4); overflow: hidden; max-width: 620px;
+  }
+  .term-bar { display: flex; gap: 6px; padding: 10px 14px; background: var(--bg-2); }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--track); }
+  .term pre { margin: 0; padding: 16px; white-space: pre-wrap; word-break: break-all; }
+  .term .ok { color: var(--accent-ink); } .term .c { color: #64748b; } .term .k { color: var(--accent-ink); }
+  .cursor { display: inline-block; width: 8px; height: 1em; background: var(--accent-ink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: transform .18s ease, box-shadow .18s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+  .card h3 { margin: 12px 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .icon {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: rgba(46, 99, 151, 0.25); color: var(--accent-ink);
+  }
+  .icon svg { width: 22px; height: 22px; }
+
+  /* Schritte */
+  .steps { counter-reset: s; display: grid; gap: 16px; }
+  .step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start;
+          background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    font: 700 1.1rem var(--mono); color: var(--text);
+    background: var(--shield); border: 3px solid var(--accent);
+  }
+  .step h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+  .step p { margin: 0; color: var(--muted); }
+
+  /* Kontakt */
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    border-radius: 20px; padding: 32px; text-align: center;
+  }
+  .mail {
+    display: inline-block; margin: 16px 0 8px; font: 600 clamp(1.05rem, 4vw, 1.5rem)/1.3 var(--mono);
+    color: var(--accent-ink); text-decoration: none; word-break: break-all;
+    border-bottom: 2px dashed var(--accent);
+  }
+  .mail:hover { border-bottom-style: solid; }
+  .hint { color: var(--muted); font-size: .92rem; margin: 8px auto 0; max-width: 560px; }
+  .copied { color: var(--accent-ink); font-size: .9rem; min-height: 1.4em; margin-top: 8px; }
+  .note {
+    margin-top: 24px; text-align: left; background: var(--bg-2); border-left: 3px solid var(--accent); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px; font-size: .95rem; color: var(--muted);
+  }
+  .note strong { color: var(--text); }
+
+  .shield { width: 120px; height: 120px; margin: 0 auto 8px; border-radius: 50%; background: var(--shield); display: grid; place-items: center; }
+  .shield-ring { width: 78px; height: 78px; border-radius: 50%; border: 4px solid var(--accent); display: grid; place-items: center; box-shadow: 0 0 0 1px var(--accent-light) inset; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); background: var(--bg-2); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+
+  @media (max-width: 520px) {
+    header.hero { padding: 48px 0 40px; }
+    section { padding: 48px 0; }
+    .contact { padding: 24px 16px; }
+    .btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> Geschlossener Test · Android</span>
+    <h1>Hilf mit beim Testen von<br><span class="grad">Encrypted Files &amp; Text</span></h1>
+    <p class="lead">Eine kleine App, die Texte und Dateien direkt auf deinem Handy verschlüsselt. Bevor sie im Google Play Store erscheint, suche ich Tester – schreib mir einfach eine E-Mail.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#mitmachen" data-mailto>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Jetzt Tester werden
+      </a>
+      <a class="btn" href="#so-gehts">So funktioniert's</a>
+    </div>
+
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># Klartext rein …</span>
+<span class="k">&gt;</span> Treffen morgen um 10 Uhr am Bahnhof.
+<span class="c"># … Passwort drauf, verschlüsselt raus</span>
+<span class="ok">ENC2:</span>q7Vx0fK2LmZ9cB3yR8tWnE1hJ5uPa4sDgT6oXiCk…<span class="cursor"></span></pre>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="was">
+    <div class="wrap">
+      <h2>Was die App macht</h2>
+      <p class="sub">Kein Messenger, kein Konto, kein Server – einfach verschlüsseln und verschicken, wie du willst.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+          <h3>Text verschlüsseln</h3>
+          <p>Nachricht eingeben, Passwort wählen – heraus kommt ein Code, den du per Mail, WhatsApp, Signal oder SMS verschicken kannst.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
+          <h3>Dateien verschlüsseln</h3>
+          <p>Fotos, PDFs oder andere Dateien sicher verpacken, bevor du sie teilst oder in die Cloud legst.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <h3>Alles bleibt auf dem Handy</h3>
+          <p>Ver- und Entschlüsselung passieren nur auf deinem Gerät. Nichts wird hochgeladen, es gibt keine Anmeldung.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Starke Verschlüsselung</h3>
+          <p>Bewährte Verfahren (Argon2id und AES-256-GCM). Der Empfänger entschlüsselt mit derselben App und dem Passwort.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="so-gehts">
+    <div class="wrap">
+      <h2>So wirst du Tester</h2>
+      <p class="sub">Dauert zwei Minuten. Du brauchst nur ein Android-Handy und ein Google-Konto.</p>
+      <div class="steps">
+        <div class="step"><div>
+          <h3>E-Mail an mich schreiben</h3>
+          <p>Klick unten auf meine Adresse und schick mir die <strong>Gmail-Adresse, mit der du im Play Store angemeldet bist</strong>.</p>
+        </div></div>
+        <div class="step"><div>
+          <h3>Ich trage dich ein</h3>
+          <p>Ich setze dich auf die Testerliste und schicke dir den Link zur App im Play Store zurück.</p>
+        </div></div>
+        <div class="step"><div>
+          <h3>Link öffnen &amp; installieren</h3>
+          <p>Auf dem Handy den Link öffnen, „Tester werden“ tippen und die App ganz normal aus dem Play Store installieren.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mitmachen">
+    <div class="wrap">
+      <div class="contact">
+        <div class="shield" aria-hidden="true"><div class="shield-ring">
+          <svg width="30" height="34" viewBox="0 0 24 24" fill="#2E6397" stroke="#FFFFFF" stroke-width="2">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <rect x="9.5" y="10.5" width="5" height="4.5" rx="0.8" fill="#FFFFFF" stroke="none"/>
+            <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          </svg>
+        </div></div>
+        <h2>Schreib mir</h2>
+        <p class="hint">Ein Klick öffnet dein Mail-Programm mit einer vorbereiteten Nachricht – nur noch deine Gmail-Adresse eintragen.</p>
+        <a class="mail" id="mail" href="#" data-mailto>Adresse wird geladen …</a>
+        <noscript><p class="hint">Bitte JavaScript aktivieren, um die Adresse zu sehen.</p></noscript>
+        <div>
+          <button class="btn" id="copy" type="button" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Adresse kopieren
+          </button>
+          <div class="copied" id="copied" role="status"></div>
+        </div>
+        <div class="note">
+          <strong>Wichtig:</strong> Es muss die Google-Adresse sein, mit der dein Handy im Play Store angemeldet ist – sonst sieht der Play Store dich nicht als Tester.
+          Bitte lass die App nach der Installation <strong>mindestens 14 Tage</strong> installiert und öffne sie ab und zu. Das verlangt Google, bevor die App öffentlich erscheinen darf.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Häufige Fragen</h2>
+      <p class="sub">Kurz beantwortet.</p>
+      <details>
+        <summary>Kostet das etwas?</summary>
+        <p>Nein. Die Teilnahme am Test ist kostenlos.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meiner E-Mail-Adresse?</summary>
+        <p>Ich nutze sie nur, um dich in der Google Play Console als Tester einzutragen und dir den Link zu schicken. Sie wird nicht weitergegeben. Wenn du nicht mehr testen willst, schreib mir kurz – ich nehme dich wieder raus.</p>
+      </details>
+      <details>
+        <summary>Funktioniert das auch auf dem iPhone?</summary>
+        <p>Im Moment nicht – der Test läuft nur über den Google Play Store auf Android.</p>
+      </details>
+      <details>
+        <summary>Was soll ich testen?</summary>
+        <p>Einfach normal benutzen: Text oder eine Datei verschlüsseln, an dich selbst oder jemand anderen schicken und wieder entschlüsseln. Wenn dir etwas komisch vorkommt oder abstürzt, schreib mir gern eine kurze Mail – am besten mit Handy-Modell.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Stefan Studenski · Encrypted Files &amp; Text · Freie Software (GPL-3.0)</span>
+    <a href="https://github.com/stefanstudenski-code/Encrypted-Chat">Quellcode auf GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // ==== CONFIG: deine E-Mail-Adresse in zwei Teilen (Bots finden sie so schwerer) ====
+  const CONFIG = {
+    user: "studenski",       // Teil vor dem @
+    domain: "e-mail.de",     // Teil nach dem @
+    subject: "Tester für Encrypted Files & Text",
+    body: "Hallo Stefan,\n\nich möchte die App gerne testen.\n\nMeine Gmail-Adresse (Play Store): \n\nHandy-Modell (optional): \n\nViele Grüße"
+  };
+
+  const address = CONFIG.user + "@" + CONFIG.domain;
+  const mailto = "mailto:" + address +
+    "?subject=" + encodeURIComponent(CONFIG.subject) +
+    "&body=" + encodeURIComponent(CONFIG.body);
+
+  const mailEl = document.getElementById("mail");
+  mailEl.textContent = address;
+
+  document.querySelectorAll("[data-mailto]").forEach(a => a.setAttribute("href", mailto));
+
+  const copied = document.getElementById("copied");
+  document.getElementById("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      copied.textContent = "Kopiert ✓";
+    } catch {
+      copied.textContent = address;
+    }
+    setTimeout(() => { copied.textContent = ""; }, 2500);
+  });
+</script>
+</body>
+</html>
